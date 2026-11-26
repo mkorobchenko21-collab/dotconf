@@ -25,3 +25,17 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.keymap.set('n', 'q', '<cmd>:close<CR>', { buffer = true, silent = true })
     end
 })
+
+-- Lazy-load Git plugins only when a file belongs to a git repository
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+    group = vim.api.nvim_create_augroup("GitFileDetect", { clear = true }),
+    callback = function(args)
+        local name = vim.api.nvim_buf_get_name(args.buf)
+        if name == "" or vim.bo[args.buf].buftype ~= "" then
+            return
+        end
+        if vim.fs.find(".git", { path = vim.fs.dirname(name), upward = true })[1] then
+            vim.api.nvim_exec_autocmds("User", { pattern = "GitFile" })
+        end
+    end,
+})
