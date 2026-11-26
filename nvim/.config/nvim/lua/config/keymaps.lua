@@ -118,7 +118,6 @@ map({ 'n', 'v' }, '<leader>p', '"+p')
 
 -- code actions (lsp)
 map('n', '<leader>ff', vim.lsp.buf.format, { desc = 'format file' })
-map('i', '<C-space>', '<C-x><C-o>', { desc = 'trigger completion' })
 
 -- vim options changes
 map('n', '<leader>os', '<cmd>setlocal spell!<CR>', { desc = 'toggle spell checking' })
