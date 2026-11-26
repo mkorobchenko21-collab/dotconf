@@ -35,14 +35,16 @@ return {
                 end,
             })
 
+            local copilot_active
             vim.keymap.set({ "n", "i" }, "<M-c>", function()
-                local copilot_active = vim.lsp.inline_completion.is_enabled()
-                vim.lsp.inline_completion.enable(not copilot_active)
-                print("copliot: ", copilot_active and "disabled" or "enabled")
-            end, { desc = "Toggle Copilot inline completion" })
+                    copilot_active = vim.lsp.inline_completion.is_enabled()
+                    vim.lsp.inline_completion.enable(not copilot_active)
+                    print("copliot: ", copilot_active and "disabled" or "enabled")
+                end,
+                { desc = "Toggle Copilot inline completion" })
 
             vim.keymap.set("i", "<M-l>", function()
-                    if vim.lsp.inline_completion.is_enabled() then
+                    if copilot_active then
                         vim.lsp.inline_completion.get()
                     end
                 end,
