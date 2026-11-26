@@ -1,5 +1,6 @@
 return {
     "vim-scripts/dbext.vim",
+    enabled = false,
     ft = { "sql", "pgsql" },
     init = function()
         vim.g.dbext_default_profile = "maximus"

@@ -15,8 +15,7 @@ return {
         "neovim/nvim-lspconfig",
         lazy = false,
         config = function()
-            -- vim.lsp.enable({ "clangd", "pyright", "lua_ls", "bashls" })
-
+            -- Copilot setup
             vim.lsp.config('copilot', {
                 cmd = { 'copilot-language-server', '--stdio' },
                 root_markers = { '.git' },
@@ -26,8 +25,6 @@ return {
                     editorPluginInfo = { name = 'Neovim', version = tostring(vim.version()) },
                 },
             })
-
-            vim.lsp.enable("copilot")
 
             vim.api.nvim_create_autocmd("LspAttach", {
                 callback = function(args)
@@ -50,6 +47,14 @@ return {
                     end
                 end,
                 { desc = "Accept Copilot inline completion" })
+
+            -- postgres lsp config
+            vim.lsp.config("postgres_lsp", {
+                filetypes = { "sql", "pgsql" },
+            })
+
+
+            vim.lsp.enable({ "postgres_lsp", "copilot" })
         end
     },
 
