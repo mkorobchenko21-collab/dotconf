@@ -56,7 +56,7 @@ return {
             })
 
 
-            vim.lsp.enable({ "postgres_lsp", "copilot" })
+            vim.lsp.enable({ "postgres_lsp" })
         end
     },
 
