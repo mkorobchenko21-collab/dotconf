@@ -72,6 +72,7 @@ return {
                 "cssls",
                 "html",
                 "jsonls",
+                "dockerls",
                 "copilot",
             },
         },
