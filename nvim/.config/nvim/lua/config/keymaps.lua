@@ -131,3 +131,5 @@ map('i', '<c-e>', '<C-o>A', { desc = 'move cursor at the EOL' })
 -- TODO: optionaly switch to neotree
 map("n", "<leader>e", ":Explore<CR>", opt)
 -- map("n", "<leader>e", ":30Lexplore<CR>", opt)
+
+map("n", "<leader>r", "<cmd>restart<CR>", opt)

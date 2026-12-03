@@ -15,38 +15,7 @@ return {
         "neovim/nvim-lspconfig",
         lazy = false,
         config = function()
-            -- Copilot setup
-            vim.lsp.config('copilot', {
-                cmd = { 'copilot-language-server', '--stdio' },
-                root_markers = { '.git' },
-                init_options = {
-                    editorInfo = {
-                        name = 'Neovim', version = tostring(vim.version()) },
-                    editorPluginInfo = { name = 'Neovim', version = tostring(vim.version()) },
-                },
-            })
-
-            vim.api.nvim_create_autocmd("LspAttach", {
-                callback = function(args)
-                    local client = vim.lsp.get_client_by_id(args.data.client_id)
-                    if client and client.name == "copilot" then
-                        vim.lsp.inline_completion.enable(true, { bufnr = args.buf })
-                    end
-                end,
-            })
-
-            vim.keymap.set({ "n", "i" }, "<M-c>", function()
-                local copilot_active = vim.lsp.inline_completion.is_enabled()
-                vim.lsp.inline_completion.enable(not copilot_active)
-                print("copliot: ", copilot_active and "disabled" or "enabled")
-            end, { desc = "Toggle Copilot inline completion" })
-
-            vim.keymap.set("i", "<M-l>", function()
-                    if vim.lsp.inline_completion.is_enabled() then
-                        vim.lsp.inline_completion.get()
-                    end
-                end,
-                { desc = "Accept Copilot inline completion" })
+            require("plugins.copilot-ls").setup()
 
             -- postgres lsp config
             vim.lsp.config("postgres_lsp", {
@@ -54,7 +23,7 @@ return {
             })
 
 
-            vim.lsp.enable({ "postgres_lsp", "copilot" })
+            vim.lsp.enable({ "postgres_lsp" })
         end
     },
 
@@ -73,6 +42,9 @@ return {
                 "dockerls",
                 "postgres-language-server",
                 "copilot",
+            },
+            automatic_enable = {
+                exclude = { "copilot" },
             },
         },
     }
