@@ -42,6 +42,9 @@ return {
                 "dockerls",
                 "copilot",
             },
+            automatic_enable = {
+                exclude = { "copilot" },
+            },
         },
     }
 }
