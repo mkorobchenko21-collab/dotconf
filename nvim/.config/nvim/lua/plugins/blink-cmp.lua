@@ -41,10 +41,12 @@ return {
                     return cmp.show()
                 end,
             },
-            ["<C-e>"] = { "cancel", "fallback" },
-            ["<C-y>"] = { "accept", "fallback" },
-            ["<C-n>"] = { "select_next", "fallback" },
-            ["<C-p>"] = { "select_prev", "fallback" },
+            ["<M-Space>"] = {
+                function(cmp)
+                    cmp.show({ providers = { "copilot" } })
+                end,
+                "fallback",
+            }
         },
         completion = {
             menu = {
