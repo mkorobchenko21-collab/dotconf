@@ -60,8 +60,13 @@ return {
             }
         },
         sources = {
-            default = {
-                "lsp", "path", "snippets"
+            default = { "lsp", "path", "snippets" },
+            providers = {
+                copilot = {
+                    name = "copilot",
+                    module = "blink-copilot",
+                    async = true,
+                },
             }
         }
     }
