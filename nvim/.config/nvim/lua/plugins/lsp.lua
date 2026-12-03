@@ -70,6 +70,8 @@ return {
                 "cssls",
                 "html",
                 "jsonls",
+                "dockerls",
+                "postgres-language-server",
                 "copilot",
             },
         },
