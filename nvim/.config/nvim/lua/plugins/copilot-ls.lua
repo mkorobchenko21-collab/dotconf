@@ -17,7 +17,7 @@ function M.setup()
     })
 
     -- Toggle the Copilot language server on or off.
-    vim.keymap.set({ "n", "i" }, "<leader>co", function()
+    vim.keymap.set("n", "<leader>co", function()
         local enabled = not vim.lsp.is_enabled("copilot")
         vim.lsp.enable("copilot", enabled)
         vim.notify("Copilot LSP: " .. (enabled and "ON" or "OFF"), vim.log.levels.INFO)
