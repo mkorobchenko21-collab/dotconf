@@ -27,6 +27,11 @@ return {
     opts = {
         keymap = {
             preset = "default",
+            -- <C-n>/<C-p> navigate blink's menu only while it is open. With
+            -- auto_show disabled the menu is closed, so "fallback" passes the
+            -- raw key through and Neovim's built-in buffer-word completion runs.
+            ["<C-n>"] = { "select_next", "fallback" },
+            ["<C-p>"] = { "select_prev", "fallback" },
         },
         completion = {
             menu = {
