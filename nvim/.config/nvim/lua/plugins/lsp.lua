@@ -15,7 +15,7 @@ return {
         "neovim/nvim-lspconfig",
         lazy = false,
         config = function()
-            require("plugins.copilot-ls").setup()
+            require("config.copilot-ls").setup()
 
             -- postgres lsp config
             vim.lsp.config("postgres_lsp", {
