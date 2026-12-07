@@ -99,3 +99,5 @@ vim.opt.listchars = {
     trail = "-", -- spaces at the eol
     eol = "󰌑"
 }
+
+vim.opt.showmode = false
