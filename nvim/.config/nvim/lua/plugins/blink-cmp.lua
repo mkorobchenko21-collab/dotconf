@@ -1,19 +1,5 @@
 local auto_show = true
 
--- blink.cmp has no public API for changing menu height at runtime.
--- Both of these are internal and may break on future 1.x releases.
-local function set_menu_height(height)
-    local ok, menu = pcall(require, "blink.cmp.completion.windows.menu")
-    if ok and menu.win and menu.win.config then
-        menu.win.config.max_height = height
-    end
-end
-
-local ok_cfg, cfg = pcall(require, "blink.cmp.config")
-if ok_cfg and cfg.completion and cfg.completion.menu then
-    cfg.completion.menu.max_height = height
-end
-
 return {
     "saghen/blink.cmp",
     version = "1.*",
@@ -36,42 +22,21 @@ return {
 
     config = function(_, opts)
         require("blink.cmp").setup(opts)
-
-        vim.api.nvim_create_autocmd("User", {
-            pattern = "BlinkCmpMenuClose",
-            callback = function() set_menu_height(3) end,
-        })
     end,
 
     opts = {
         keymap = {
             preset = "default",
-            ["<C-Space>"] = {
-                function(cmp)
-                    if cmp.is_menu_visible() then
-                        return cmp.show_documentation()
-                    end
-                    set_menu_height(10)
-                    return cmp.show()
-                end,
-            },
         },
         completion = {
             menu = {
-                max_height = 3,
+                max_height = 5,
                 auto_show = function() return auto_show end,
                 direction_priority = { "s", "n" },
             },
-            ghost_text = { enabled = false },
             documentation = {
                 auto_show = true,
-                auto_show_delay_ms = 500,
             },
-        },
-        sources = {
-            -- "buffer" removed: still reachable as the LSP provider's fallback.
-            -- Add "buffer" back if you want buffer words even when LSP has results.
-            default = { "lsp", "path", "snippets" },
         },
     },
 }
