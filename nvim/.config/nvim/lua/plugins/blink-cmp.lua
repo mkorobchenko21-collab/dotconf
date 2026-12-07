@@ -9,10 +9,9 @@ local function set_menu_height(height)
     end
 end
 
-    local ok_cfg, cfg = pcall(require, "blink.cmp.config")
-    if ok_cfg and cfg.completion and cfg.completion.menu then
-        cfg.completion.menu.max_height = height
-    end
+local ok_cfg, cfg = pcall(require, "blink.cmp.config")
+if ok_cfg and cfg.completion and cfg.completion.menu then
+    cfg.completion.menu.max_height = height
 end
 
 return {
