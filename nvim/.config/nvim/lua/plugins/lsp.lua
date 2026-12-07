@@ -40,7 +40,7 @@ return {
                 "html",
                 "jsonls",
                 "dockerls",
-                "postgres-language-server",
+                "postgres_lsp",
                 "copilot",
             },
             automatic_enable = {
