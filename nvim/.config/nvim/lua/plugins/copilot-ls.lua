@@ -17,14 +17,14 @@ function M.setup()
     })
 
     -- Toggle the Copilot language server on or off.
-    vim.keymap.set("n", "<leader>co", function()
+    vim.keymap.set({ "n", "i" }, "<M-c>", function()
         local enabled = not vim.lsp.is_enabled("copilot")
         vim.lsp.enable("copilot", enabled)
         vim.notify("Copilot LSP: " .. (enabled and "ON" or "OFF"), vim.log.levels.INFO)
     end, { desc = "Toggle Copilot LSP" })
 
     -- Toggle inline suggestions for the current buffer.
-    vim.keymap.set("n", "<leader>ci", function()
+    vim.keymap.set({ "n", "i" }, "<M-i>", function()
         local filter = { bufnr = 0 }
         local enabled = not vim.lsp.inline_completion.is_enabled(filter)
         vim.lsp.inline_completion.enable(enabled, filter)
