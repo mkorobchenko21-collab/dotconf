@@ -21,9 +21,6 @@ return {
             vim.lsp.config("postgres_lsp", {
                 filetypes = { "sql", "pgsql" },
             })
-
-
-            vim.lsp.enable({ "postgres_lsp" })
         end
     },
 
