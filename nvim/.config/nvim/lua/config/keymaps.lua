@@ -71,36 +71,6 @@ map('n', '<leader>fc', function()
     { desc = 'edit config dir' })
 map('n', '<leader>fy', '<cmd>let @+ = @%<cr>', { desc = 'yank file path in system register' })
 map('n', '<leader>fp', '<cmd>echo expand("%:p")<CR>', { desc = 'see current file path' })
-map('n', '<leader>ft', function()
-        local word = vim.fn.expand('<cword>')
-        local on_exit = function()
-            print('translating the word: ' .. word)
-        end
-        vim.system(
-            { 'firefox', '-new-tab', 'https://translate.google.com/?sl=auto&tl=uk&text=' .. word .. '&op=translate' },
-            on_exit)
-    end,
-    { desc = 'translate the word under the cursor' })
-
-map('x', '<leader>ft', function()
-        local _, start_line, _ = unpack(vim.fn.getpos('v'))
-        local _, end_line, _ = unpack(vim.fn.getpos('.'))
-
-        if end_line < start_line then
-            start_line, end_line = end_line, start_line
-        end
-
-        local text = vim.api.nvim_buf_get_lines(0, start_line - 1, end_line, true)
-        local textstr = table.concat(text, '\n')
-
-        local on_exit = function()
-            print('translating the lines: ' .. start_line .. '-' .. end_line)
-        end
-        vim.system(
-            { 'firefox', '-new-tab', 'https://translate.google.com/?sl=auto&tl=uk&text=' .. textstr .. '&op=translate' },
-            on_exit)
-    end,
-    { desc = 'translate selected lines' })
 
 --keywordprg
 map("n", "<leader>K", "<cmd>norm! K<cr>", { desc = "Keywordprg" })

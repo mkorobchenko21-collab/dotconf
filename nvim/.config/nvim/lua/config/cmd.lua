@@ -17,17 +17,3 @@ vim.api.nvim_create_user_command(
     end,
     { desc = 'Open neovim config dir' }
 )
-
-vim.api.nvim_create_user_command(
-    'Translate',
-    function()
-        local word = vim.fn.expand('<cword>')
-        local on_exit = function()
-            print('translating the word: ' .. word)
-        end
-        vim.system(
-            { 'firefox', '-new-tab', 'https://translate.google.com/?sl=auto&tl=uk&text=' .. word .. '&op=translate' },
-            on_exit)
-    end,
-    { desc = '' }
-)
