@@ -22,10 +22,7 @@ map('n', '<C-q>', '', opt)
 
 -- Use <Esc> to exit terminal mode
 map('t', '<Esc>', '<C-\\><C-n>')
-map({ 'n', 'i' }, '<ESC>', function()
-    vim.cmd("nohlsearch")
-    return "<esc>"
-end, { expr = true })
+map('n', '<Esc>', '<cmd>nohlsearch<CR><Esc>')
 
 
 -- Resize window using <ctrl> arrow keys
