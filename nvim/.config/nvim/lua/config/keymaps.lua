@@ -35,8 +35,8 @@ map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window Wi
 map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window Width" })
 
 -- move lines around
-map('i', '<a-j', '<esc><cmd>move .+1<CR>==gi')
-map('i', '<a-k', '<esc><cmd>move .-2<CR>==gi')
+map('i', '<a-j>', '<esc><cmd>move .+1<CR>==gi')
+map('i', '<a-k>', '<esc><cmd>move .-2<CR>==gi')
 map('n', '<a-j>', '<cmd>move .+1<CR>==')
 map('n', '<a-k>', '<cmd>move .-2<CR>==')
 map('v', '<a-j>', ":move '>+1<CR>gv=gv")
