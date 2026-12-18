@@ -93,8 +93,8 @@ return {
                 { key = "[A", query = "@parameter.inner",group = "textobjects", fn = move.goto_previous_end,   desc = "Prev parameter end" },
 
                 -- Conditionals (closest start/end)
-                { key = "]d", query = "@conditional.outer", group = "textobjects", fn = move.goto_next,     desc = "Next conditional" },
-                { key = "[d", query = "@conditional.outer", group = "textobjects", fn = move.goto_previous, desc = "Prev conditional" },
+                { key = "]i", query = "@conditional.outer", group = "textobjects", fn = move.goto_next,     desc = "Next conditional" },
+                { key = "[i", query = "@conditional.outer", group = "textobjects", fn = move.goto_previous, desc = "Prev conditional" },
             }
 
             for _, map in ipairs(maps) do
