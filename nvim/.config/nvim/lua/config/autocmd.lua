@@ -7,7 +7,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { 'c,', 'cpp' },
+    pattern = { 'c', 'cpp' },
     callback = function()
         -- bo - buffer options
         vim.bo.tabstop = 2
