@@ -1,6 +1,6 @@
 return {
     "lewis6991/gitsigns.nvim",
-    event = "User GitFile",
+    event = { "BufReadPre", "BufNewFile" },
     opts  = {
         -- default keymaps from github
         on_attach                    = function(bufnr)
