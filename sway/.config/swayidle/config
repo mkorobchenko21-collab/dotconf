@@ -1,4 +1,4 @@
 before-sleep 'swaylock -f;'
 timeout 600 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"'
-timeout 1200 'swaylock -f'
+timeout 1200 'swaymsg input type:keyboard xkb_switch_layout 0 && swaylock -f'
 timeout 1800 'systemctl suspend'
