@@ -1,12 +1,11 @@
 return {
     {
         "nvim-treesitter/nvim-treesitter",
+        branch = "main",
         lazy = false,
         build = ":TSUpdate",
-        opts = {
-            indent = { enable = true },
-            highlight = { enable = true },
-            ensure_installed = {
+        config = function()
+            local parsers = {
                 "bash",
                 "c",
                 "diff",
@@ -30,8 +29,25 @@ return {
                 "vimdoc",
                 "xml",
                 "yaml",
-            },
-        },
+            }
+
+            require("nvim-treesitter").install(parsers)
+
+            vim.api.nvim_create_autocmd("FileType", {
+                group = vim.api.nvim_create_augroup("TreesitterFeatures", { clear = true }),
+                callback = function(args)
+                    local buf = args.buf
+                    if not pcall(vim.treesitter.start, buf) then
+                        return
+                    end
+
+                    local lang = vim.treesitter.language.get_lang(args.match)
+                    if lang and vim.treesitter.query.get(lang, "indents") then
+                        vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    end
+                end,
+            })
+        end,
     },
     {
         "nvim-treesitter/nvim-treesitter-textobjects",
