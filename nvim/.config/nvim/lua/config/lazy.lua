@@ -15,10 +15,8 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Make sure to setup `mapleader` and `maplocalleader` before
--- loading lazy.nvim so that mappings are correct.
--- This is also a good place to setup other settings (vim.opt)
-vim.g.mapleader = " "
+-- Make sure to setup `maplocalleader` before loading lazy.nvim so that mappings are correct.
+-- (`mapleader` is set in lua/config/options.lua, which loads before keymaps.lua.)
 vim.g.maplocalleader = "\\"
 
 -- Setup lazy.nvim
