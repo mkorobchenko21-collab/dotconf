@@ -19,11 +19,10 @@
 
 #workspaces button {
     border: none;
+    border-radius: 6px;
     min-height: 0;
     color: @foreground-inactive;
-
-    padding-left: 0.7em;
-    padding-right: 0.7em;
+    padding: 0 0.7em;
 }
 
 #workspaces button.visible:not(.focused) {
@@ -45,16 +44,12 @@
     font-size: 15px;
     background-color: #3b3b3b;
     border-radius: 6px;
-
-    padding-left: 0.7em;
-    padding-right: 0.7em;
-    padding-top: 0.1em;
-    padding-bottom: 0;
+    padding: 0 0.7em;
 }
 
 #temperature,
 #workspaces button {
-    margin: 2px;
+    margin: 4px 2px;
 }
 
 
