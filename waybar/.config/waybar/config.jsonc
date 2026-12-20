@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 24,
+    "height": 28,
     "spacing": 5,
     "modules-left": [
         "sway/workspaces",
@@ -18,8 +18,7 @@
         "idle_inhibitor",
         "bluetooth",
         "network",
-        "tray",
-        "debian-icon"
+        "tray"
     ],
     // modules-left
     "sway/workspaces": {
@@ -28,9 +27,12 @@
         "sort-by-number": true
     },
     "temperature": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "warning-threshold": 70,
+        "critical-threshold": 85,
         "format": "{temperatureC}°C",
-        "on-click": "ghostty -e bpytop",
-        "on-click-right": "ghostty -e htop"
+        "on-click": "ghostty -e htop"
     },
     "custom/now-playing": {
         "exec": "$HOME/.config/waybar/scripts/now_playing_waybar/script.bash",
@@ -54,11 +56,11 @@
             "weeks-pos": "right",
             "on-scroll": 1,
             "format": {
-                "months": "<span color='#ffead3'><b>{}</b></span>",
-                "days": "<span color='#ecc6d9'><b>{}</b></span>",
-                "weeks": "<span color='#99ffdd'><b>W{:%W}</b></span>",
-                "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-                "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+                "months": "<span color='#eeeeee'><b>{}</b></span>",
+                "days": "<span color='#eeeeee'><b>{}</b></span>",
+                "weeks": "<span color='#8fb935'><b>W{:%W}</b></span>",
+                "weekdays": "<span color='#808080'><b>{}</b></span>",
+                "today": "<span color='#e64747'><b><u>{}</u></b></span>"
             }
         },
         "actions": {
@@ -70,69 +72,70 @@
     // modules-right
     "wireplumber": {
         "format": "{volume}% {icon}",
+        "format-muted": "{volume}% {icon}",
         "max-volume": 100,
         "scroll-step": 5,
         "format-icons": [
-            "\uf026",
-            "\uf027",
-            "\uf028"
+            "",
+            "",
+            ""
         ],
         "tooltip": true,
-        "tooltip-format": "{volume}%",
+        "tooltip-format": "{node_name} ({volume}%)",
         "on-click": "pavucontrol",
-        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     "battery": {
         "bat": "BAT0",
         "interval": 5,
         "states": {
-            "full": 100,
             "half": 60,
             "warning": 30,
             "critical": 20
         },
-        // "events": true,
         "events": {
-            "on-discharging-warning": "notify-send -u warning 'Low Battery'",
+            "on-discharging-warning": "notify-send -u normal 'Low Battery'",
             "on-discharging-critical": "notify-send -u critical 'Very Low Battery'"
         },
         "format": "{icon}",
+        "format-charging": "󱐋 {icon}",
         "format-icons": [
-            "\uf244",
-            "\uf243",
-            "\uf242",
-            "\uf241",
-            "\uf240"
+            "",
+            "",
+            "",
+            "",
+            ""
         ],
         "tooltip": true,
         "tooltip-format": "{capacity}%\n{time}"
     },
     "network": {
-        "format": "",
-        "format-ethernet": "\udb83\udc9d",
+        "format": "{ifname}",
+        "format-ethernet": "󰲝",
         "format-wifi": "{icon}",
-        "format-disconnected": "\udb83\udc9c",
+        "format-disconnected": "󰲜",
         "format-icons": [
-            "\udb82\udd2f",
-            "\udb82\udd1f",
-            "\udb82\udd22",
-            "\udb82\udd25",
-            "\udb82\udd28"
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
         ],
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-        "tooltip-format-ethernet": "{ifname}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
         "tooltip-format-disconnected": "Disconnected",
         "on-click": "ghostty -e nmtui",
-        "on-click-right": "systemctl restart NetworkManager"
+        "on-click-right": "sh -c 'if [ \"$(nmcli radio wifi)\" = enabled ]; then nmcli radio wifi off; else nmcli radio wifi on; fi'"
     },
     "bluetooth": {
-        "format": "\udb80\udcaf",
-        "format-disabled": "\udb80\udcb2",
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-no-controller": "",
         "tooltip-format": "{controller_alias}\t{controller_address}",
         "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-        "on-click": "bluetoothctl power $(bluetoothctl show | grep -q 'Powered: yes' && echo off || echo on)",
+        "on-click": "sh -c 'state=$(bluetoothctl show 2>/dev/null) || exit 0; case \"$state\" in *\"Powered: yes\"*) bluetoothctl power off ;; *) bluetoothctl power on ;; esac'",
         "on-click-right": "ghostty -e bluetoothctl"
     },
     "tray": {
@@ -142,8 +145,8 @@
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
-            "activated": "\udb80\udd76",
-            "deactivated": "\udb83\udfaa"
+            "activated": "󰅶",
+            "deactivated": "󰾪"
         }
     }
 }
