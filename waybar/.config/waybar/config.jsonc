@@ -39,9 +39,9 @@
         "interval": 5,
         "format": "{text}",
         "return-type": "json",
-        "tooltip": "{tooltip}",
-        "on-click": "playerctl previous",
-        "on-click-middle": "playerctl play-pause",
+        "tooltip": true,
+        "on-click": "playerctl play-pause",
+        "on-click-middle": "playerctl previous",
         "on-click-right": "playerctl next"
     },
     // modules-center
