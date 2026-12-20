@@ -9,6 +9,13 @@ return {
     cmd = 'Telescope',
     keys = {
         { '<leader> ',  '<cmd>Telescope find_files<CR>',                desc = 'Find files' },
+        {
+            '<leader>fa',
+            function()
+                require('telescope.builtin').find_files({ hidden = true, no_ignore = true })
+            end,
+            desc = 'Find all files (hidden & ignored)',
+        },
         { '<leader>/',  '<cmd>Telescope current_buffer_fuzzy_find<CR>', desc = 'Search in buffer' },
         { '<leader>fb', '<cmd>Telescope buffers<CR>',                   desc = 'Find buffers' },
         { '<leader>fg', '<cmd>Telescope live_grep<CR>',                 desc = 'Live grep' },
