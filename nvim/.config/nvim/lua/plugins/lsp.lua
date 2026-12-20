@@ -44,9 +44,6 @@ return {
                 "postgres_lsp",
                 "copilot",
             },
-            automatic_enable = {
-                exclude = { "copilot" },
-            },
         },
     }
 }

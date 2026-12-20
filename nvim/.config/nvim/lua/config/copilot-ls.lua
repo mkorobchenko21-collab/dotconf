@@ -16,6 +16,8 @@ function M.setup()
         },
     })
 
+    vim.lsp.inline_completion.enable(true)
+
     -- Toggle the Copilot language server on or off.
     vim.keymap.set({ "n", "i" }, "<M-c>", function()
         local enabled = not vim.lsp.is_enabled("copilot")
