@@ -26,6 +26,10 @@
     padding-right: 0.7em;
 }
 
+#workspaces button.visible:not(.focused) {
+    color: @foreground;
+}
+
 #workspaces button:hover {
     background: #222222;
     box-shadow: none;
