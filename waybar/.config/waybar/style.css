@@ -26,6 +26,12 @@
     padding-right: 0.7em;
 }
 
+#workspaces button:hover {
+    background: #222222;
+    box-shadow: none;
+    color: @foreground;
+}
+
 #workspaces button.focused {
     color: @foreground;
     background-color: #3B3B3B;
